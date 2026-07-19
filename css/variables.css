@@ -1,0 +1,94 @@
+/* ============================================================
+   variables.css — Design Tokens
+   ------------------------------------------------------------
+   Centralizo TODAS as decisões de design (cores, espaçamento,
+   tipografia, tempos de animação) em variáveis CSS (custom
+   properties). Assim, mudar a identidade do site inteiro é
+   questão de trocar poucos valores aqui — e não caçar cor por
+   cor em vários arquivos.
+   ============================================================ */
+
+:root {
+  /* ---------- Cores: paleta "DevClub Neon" ---------- */
+  /* Fundo quase preto para o verde neon "saltar" (alto contraste) */
+  --bg:            #070707;   /* fundo principal            */
+  --bg-2:          #0d0d0d;   /* fundo alternado de seções  */
+  --surface:       #131313;   /* superfície de cards        */
+  --surface-2:     #1a1a1a;   /* card em hover              */
+  --border:        rgba(255, 255, 255, 0.08); /* bordas sutis */
+
+  /* Texto */
+  --text:          #f4f4f5;   /* texto principal            */
+  --text-muted:    #8a8a92;   /* texto secundário           */
+
+  /* Acento — verde-limão neon (identidade DevClub) */
+  --accent:        #b6ff00;
+  --accent-strong: #c9ff3d;
+  --accent-soft:   rgba(182, 255, 0, 0.14); /* fundo translúcido */
+  --accent-line:   rgba(182, 255, 0, 0.30); /* bordas/linhas     */
+
+  /* Brilho neon reutilizável (usado em textos, botões, dots) */
+  --glow-sm: 0 0 12px rgba(182, 255, 0, 0.35);
+  --glow-md: 0 0 32px rgba(182, 255, 0, 0.35);
+  --glow-lg: 0 0 60px rgba(182, 255, 0, 0.30);
+
+  /* ---------- Tipografia ---------- */
+  /* Uso font stacks nativas do sistema: zero requisição externa,
+     carrega instantâneo e funciona offline. O monospace reforça
+     a pegada "dev/terminal" da marca. */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
+
+  /* Escala tipográfica fluida com clamp(min, ideal, max):
+     o texto cresce com a viewport sem precisar de media queries. */
+  /* Título do hero. clamp(min, ideal, max):
+       • min 2.5rem   → nunca fica pequeno demais no celular;
+       • 8.5vw        → acompanha a largura da tela;
+       • max 7.5rem   → NÃO "explode" em telas grandes (antes era 10rem).
+     Reduzir o teto tira o título das bordas e evita empurrar o
+     conteúdo para fora da tela na vertical. */
+  --fs-hero:   clamp(2.5rem, 8.5vw, 7.5rem);
+  --fs-h2:     clamp(2rem, 5vw, 4rem);
+  --fs-h3:     clamp(1.25rem, 2.5vw, 1.75rem);
+  --fs-lead:   clamp(1.05rem, 1.6vw, 1.35rem);
+  --fs-body:   1rem;
+  --fs-small:  0.875rem;
+
+  /* ---------- Espaçamento (escala consistente) ---------- */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  2rem;
+  --space-lg:  4rem;
+  --space-xl:  8rem;
+  --space-2xl: 12rem;
+
+  /* Largura máxima do conteúdo + respiro lateral responsivo */
+  --container: 1240px;
+  --gutter:    clamp(1.25rem, 5vw, 5rem);
+
+  /* Altura aproximada da nav fixa. Reservo esse espaço no hero
+     (e no scroll-padding) para o conteúdo nunca ficar escondido
+     atrás da barra do topo. */
+  --nav-h:     92px;
+
+  /* ---------- Raio de borda ---------- */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* ---------- Tempos e curvas de animação ---------- */
+  /* Curvas nomeadas para manter o "ritmo" das animações coeso */
+  --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);   /* saída suave    */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:  0.25s;
+  --dur-mid:   0.5s;
+  --dur-slow:  0.8s;
+
+  /* Camadas (z-index) organizadas — evita "guerra de z-index" */
+  --z-canvas:  1;
+  --z-content: 2;
+  --z-nav:     50;
+  --z-cursor:  9998;
+  --z-loader:  9999;
+}

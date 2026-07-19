@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — DevClub</title>
+  <meta name="description" content="Política de Privacidade do DevClub (documento fictício para fins de demonstração)." />
+  <meta name="theme-color" content="#070707" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/legal.css" />
+</head>
+
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <header class="nav is-scrolled">
+    <a href="index.html#hero" class="nav__brand" aria-label="DevClub — início">dev<b>club</b></a>
+    <a href="index.html" class="btn btn--ghost btn-magnetic"><span>← Voltar ao site</span></a>
+  </header>
+
+  <main class="legal" id="conteudo">
+    <a href="index.html" class="legal__back">← Voltar ao site</a>
+
+    <p class="legal__disclaimer">
+      <span aria-hidden="true">⚠️</span>
+      <span><strong>Documento fictício.</strong> Este texto foi criado apenas para
+      demonstrar o projeto (concurso DevClub) e <strong>não possui validade jurídica</strong>.
+      Nomes, dados e práticas são ilustrativos.</span>
+    </p>
+
+    <h1>Política de Privacidade</h1>
+    <p class="legal__updated">Última atualização: 19 de julho de 2026</p>
+
+    <p>
+      Esta Política explica como o DevClub coleta, usa e protege seus dados pessoais, em
+      conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).
+    </p>
+
+    <h2>1. Dados que coletamos</h2>
+    <ul>
+      <li><strong>Cadastrais:</strong> nome, e-mail e telefone informados por você.</li>
+      <li><strong>De pagamento:</strong> processados por parceiros; não armazenamos o número
+        completo do cartão.</li>
+      <li><strong>De navegação:</strong> páginas visitadas, dispositivo e cookies (ver item 5).</li>
+    </ul>
+
+    <h2>2. Como usamos seus dados</h2>
+    <ul>
+      <li>Liberar e gerenciar seu acesso às formações.</li>
+      <li>Enviar comunicados sobre o curso e suporte ao aluno.</li>
+      <li>Melhorar a plataforma e personalizar sua experiência.</li>
+      <li>Enviar ofertas, quando você consentir com isso.</li>
+    </ul>
+
+    <h2>3. Base legal</h2>
+    <p>
+      Tratamos seus dados com base na execução do contrato (acesso ao curso), no cumprimento
+      de obrigações legais, no legítimo interesse e no seu consentimento, quando aplicável.
+    </p>
+
+    <h2>4. Compartilhamento</h2>
+    <p>
+      Não vendemos seus dados. Podemos compartilhá-los com prestadores essenciais
+      (por exemplo, processadores de pagamento e plataformas de e-mail), sempre sob
+      obrigações de confidencialidade e segurança.
+    </p>
+
+    <h2>5. Cookies</h2>
+    <p>
+      Utilizamos cookies para lembrar preferências e medir a audiência do site. Você pode
+      gerenciar ou bloquear cookies nas configurações do seu navegador — algumas
+      funcionalidades podem ser afetadas.
+    </p>
+
+    <h2>6. Seus direitos (LGPD)</h2>
+    <p>Você pode, a qualquer momento, solicitar:</p>
+    <ul>
+      <li>Confirmação e acesso aos seus dados;</li>
+      <li>Correção de dados incompletos ou desatualizados;</li>
+      <li>Anonimização, bloqueio ou eliminação de dados desnecessários;</li>
+      <li>Portabilidade e revogação do consentimento.</li>
+    </ul>
+
+    <h2>7. Segurança</h2>
+    <p>
+      Adotamos medidas técnicas e organizacionais para proteger seus dados contra acesso
+      não autorizado, perda ou alteração. Nenhum sistema, porém, é 100% infalível.
+    </p>
+
+    <h2>8. Retenção</h2>
+    <p>
+      Mantemos seus dados apenas pelo tempo necessário às finalidades descritas ou conforme
+      exigido por lei. Depois disso, eles são eliminados ou anonimizados.
+    </p>
+
+    <h2>9. Alterações desta política</h2>
+    <p>
+      Podemos atualizar esta Política periodicamente. A data de "última atualização" no topo
+      indica a versão vigente.
+    </p>
+
+    <h2>10. Encarregado (DPO) e contato</h2>
+    <p>
+      Para exercer seus direitos ou tirar dúvidas, escreva para nosso Encarregado de Dados:
+      <a href="mailto:privacidade@exemplo-devclub.com.br">privacidade@exemplo-devclub.com.br</a>
+      (endereço fictício). Veja também nossos
+      <a href="termos.html">Termos de Uso</a>.
+    </p>
+  </main>
+
+  <script src="js/cursor.js"></script>
+  <script>
+    window.DC = window.DC || {};
+    window.DC.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.addEventListener("DOMContentLoaded", function () {
+      window.DC.initCursor();
+      window.DC.initMagnetic();
+    });
+  </script>
+</body>
+</html>

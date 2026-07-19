@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO / compartilhamento -->
+  <title>DevClub — Transforme código em carreira</title>
+  <meta name="description" content="A formação full stack que leva você do zero ao primeiro emprego como dev. Projetos reais, mentoria e uma comunidade que não te deixa desistir." />
+  <meta name="theme-color" content="#070707" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- CSS carregado na ordem certa: tokens/reset primeiro, depois
+       base (global) e por fim os estilos de cada seção. -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+</head>
+
+<body>
+  <!-- Acessibilidade: link para pular direto ao conteúdo (só aparece no teclado) -->
+  <a href="#hero" class="skip-link">Pular para o conteúdo</a>
+
+  <!-- Cursor customizado: anel + ponto. aria-hidden pois é puramente visual. -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__content">
+      <span class="loader__logo">dev<b>club</b></span>
+      <div class="loader__bar"><span class="loader__fill"></span></div>
+      <span class="loader__pct">0%</span>
+    </div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#hero" class="nav__brand" aria-label="DevClub — início">dev<b>club</b></a>
+
+    <nav class="nav__links" aria-label="Navegação principal">
+      <a href="#formacoes">Formações</a>
+      <a href="#manifesto">Manifesto</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#tutores">Tutores</a>
+    </nav>
+
+    <!-- Botão magnético (o efeito é aplicado via JS pela classe .btn-magnetic) -->
+    <a href="#formacoes" class="btn btn--primary btn-magnetic">
+      <span>Matricule-se</span>
+    </a>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <main>
+    <section class="hero" id="hero">
+      <!-- Canvas de partículas (fundo). aria-hidden: decorativo. -->
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+
+      <div class="hero__inner">
+        <p class="hero__eyebrow">// formação full stack</p>
+
+        <!-- Cada linha do título fica dentro de uma "máscara" com
+             overflow hidden, para a palavra ser revelada subindo -->
+        <h1 class="hero__title">
+          <span class="mask"><span class="word">Transforme</span></span>
+          <span class="mask"><span class="word">código em</span></span>
+          <span class="mask"><span class="word word--accent">carreira</span></span>
+        </h1>
+
+        <p class="hero__subtitle">
+          A formação que leva você do zero absoluto ao primeiro emprego como dev.
+          Projetos reais, mentoria de verdade e uma comunidade que não te deixa desistir.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#formacoes" class="btn btn--primary btn-magnetic">
+            <span>Começar agora →</span>
+          </a>
+          <a href="#formacoes" class="btn btn--ghost">Ver formações</a>
+        </div>
+
+        <!-- Prova social rápida -->
+        <dl class="hero__stats">
+          <div class="hero__stat">
+            <b>38k+</b>
+            <span>alunos formados</span>
+          </div>
+          <div class="hero__stat">
+            <b>92%</b>
+            <span>empregabilidade</span>
+          </div>
+          <div class="hero__stat">
+            <b>4.9</b>
+            <span>nota média</span>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Indicador de scroll -->
+      <div class="hero__scroll" aria-hidden="true">scroll</div>
+    </section>
+
+    <!-- ============ EMPRESAS (marquee de logos) ============
+         Prova social logo abaixo do hero: onde os alunos trabalham.
+         Duas faixas rolando em sentidos opostos (efeito infinito).
+         O conteúdo é injetado por js/render.js a partir de data. -->
+    <section class="companies" id="empresas" aria-label="Empresas que contratam nossos alunos">
+      <p class="companies__label">Nossos alunos hoje trabalham em</p>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="companies-track-1"></div>
+      </div>
+      <div class="marquee marquee--reverse" aria-hidden="true">
+        <div class="marquee__track" id="companies-track-2"></div>
+      </div>
+    </section>
+
+    <!-- ============ FORMAÇÕES / CURSOS ============
+         Grid de cards com tilt 3D no hover + reveal no scroll.
+         Cards gerados a partir de data/content.js. -->
+    <section class="section courses" id="formacoes">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__kicker">// formações</p>
+          <h2 class="section__title">Escolha sua <span class="accent">jornada</span></h2>
+          <p class="section__lead">
+            Trilhas completas, do zero absoluto ao primeiro emprego. Cada formação
+            é feita de projetos reais que viram portfólio.
+          </p>
+        </header>
+        <div class="courses__grid" id="courses-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ METODOLOGIA / COMO FUNCIONA ============
+         Passo a passo em formato de timeline (lista ordenada).
+         Conteúdo injetado por js/render.js. -->
+    <section class="section method" id="metodologia">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__kicker">// como funciona</p>
+          <h2 class="section__title">Do zero ao emprego, <span class="accent">passo a passo</span></h2>
+          <p class="section__lead">Um caminho claro, sem se perder em tutoriais soltos pela internet.</p>
+        </header>
+        <ol class="method__steps" id="method-steps"></ol>
+      </div>
+    </section>
+
+    <!-- ============ MANIFESTO / QUEM SOMOS ============
+         Frase de impacto revelada palavra a palavra conforme o scroll
+         (as palavras "acendem" do cinza para o branco). -->
+    <section class="section manifesto" id="manifesto">
+      <div class="container">
+        <p class="section__kicker">// quem somos</p>
+        <h2 class="manifesto__text" id="manifesto-text"></h2>
+        <p class="manifesto__sign">— o time DevClub</p>
+      </div>
+    </section>
+
+    <!-- ============ NÚMEROS / IMPACTO ============
+         Contadores que animam de 0 até o valor quando entram na tela. -->
+    <section class="section stats" id="numeros" aria-label="Números do DevClub">
+      <div class="container">
+        <div class="stats__grid" id="stats-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ DEPOIMENTOS ============
+         Grid de depoimentos de alunos (nome, cargo/empresa, texto). -->
+    <section class="section testimonials" id="depoimentos">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__kicker">// depoimentos</p>
+          <h2 class="section__title">Quem já <span class="accent">virou dev</span></h2>
+          <p class="section__lead">Histórias reais de quem trocou de vida através do código.</p>
+        </header>
+        <div class="testimonials__grid" id="testimonials-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ TUTORES ============
+         Grid de tutores com microinterações no hover. -->
+    <section class="section tutors" id="tutores">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__kicker">// tutores</p>
+          <h2 class="section__title">Quem vai te <span class="accent">ensinar</span></h2>
+          <p class="section__lead">Devs sênior de mercado, no seu ouvido, toda semana.</p>
+        </header>
+        <div class="tutors__grid" id="tutors-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============
+         Perguntas frequentes com <details> nativos (acessível e
+         funciona sem JS). Conteúdo injetado por js/render.js. -->
+    <section class="section faq" id="faq">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__kicker">// dúvidas</p>
+          <h2 class="section__title">Perguntas <span class="accent">frequentes</span></h2>
+          <p class="section__lead">As dúvidas que mais recebemos de quem está pensando em começar.</p>
+        </header>
+        <div class="faq__list" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="section cta" id="cta">
+      <div class="container cta__inner">
+        <p class="section__kicker">// última chamada</p>
+        <h2 class="cta__title">Sua vaga de dev<br />começa <span class="accent">hoje</span></h2>
+        <p class="cta__lead">Matrículas abertas por tempo limitado. Bora começar?</p>
+        <a href="#" class="btn btn--primary btn--lg btn-magnetic">
+          <span>Quero começar →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#hero" class="nav__brand">dev<b>club</b></a>
+        <p>Transformando pessoas em devs desde 2018.</p>
+      </div>
+      <nav class="footer__cols" aria-label="Rodapé">
+        <div class="footer__col">
+          <h3>Formações</h3>
+          <a href="#formacoes">Full Stack</a>
+          <a href="#formacoes">Front-end</a>
+          <a href="#formacoes">Back-end</a>
+          <a href="#formacoes">Mobile</a>
+        </div>
+        <div class="footer__col">
+          <h3>DevClub</h3>
+          <a href="#manifesto">Manifesto</a>
+          <a href="#tutores">Tutores</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#numeros">Números</a>
+        </div>
+        <div class="footer__col">
+          <h3>Redes</h3>
+          <a href="#">Instagram</a>
+          <a href="#">YouTube</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">TikTok</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 DevClub · Projeto fictício para fins de demonstração.</span>
+      <nav class="footer__legal" aria-label="Documentos legais">
+        <a href="termos.html">Termos de Uso</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ============ SCRIPTS ============
+       Ordem importa: GSAP + ScrollTrigger (CDN) primeiro; depois os
+       meus módulos; main.js por último (ele orquestra todos). Uso
+       scripts clássicos (não ES modules) para o site abrir direto
+       no file:// sem precisar de servidor. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script src="data/content.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/hero-canvas.js"></script>
+  <script src="js/counters.js"></script>
+  <script src="js/faq.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

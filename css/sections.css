@@ -1,0 +1,921 @@
+/* ============================================================
+   sections.css — Estilos por seção
+   ------------------------------------------------------------
+   Cada seção do site tem seu bloco aqui, na ordem em que
+   aparece na página. Por enquanto: NAV + HERO.
+   As demais seções entram nos próximos incrementos.
+   ============================================================ */
+
+/* ============================================================
+   NAV — barra de navegação fixa no topo
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem var(--gutter);
+  /* Fundo translúcido com blur: legibilidade sobre qualquer
+     conteúdo sem tapar o hero atrás. */
+  background: linear-gradient(to bottom, rgba(7,7,7,0.85), rgba(7,7,7,0));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background-color var(--dur-mid) var(--ease-out),
+              border-color var(--dur-mid) var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+
+/* Depois de rolar um pouco (classe posta via JS): fundo sólido
+   e uma linha inferior sutil, para separar do conteúdo. */
+.nav.is-scrolled {
+  background: rgba(7, 7, 7, 0.9);
+  border-bottom-color: var(--border);
+}
+
+.nav__brand {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.nav__brand b {
+  color: var(--accent);
+  text-shadow: var(--glow-sm);
+}
+
+.nav__links {
+  display: flex;
+  gap: var(--space-md);
+}
+.nav__links a {
+  position: relative;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+/* Sublinhado neon que cresce da esquerda no hover (via ::after) */
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.nav__links a:hover {
+  color: var(--text);
+}
+.nav__links a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Em telas pequenas escondo os links centrais (menu simplificado) */
+@media (max-width: 760px) {
+  .nav__links {
+    display: none;
+  }
+}
+
+/* ============================================================
+   HERO — a "primeira impressão". Ocupa a tela inteira.
+   Camadas empilhadas: canvas de partículas (fundo) + conteúdo.
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100svh;          /* svh respeita a barra do mobile */
+  display: grid;
+  /* Reservo o espaço da nav no topo e um respiro embaixo, para o
+     conteúdo centralizado não ficar coberto pela barra fixa. */
+  padding-top: calc(var(--nav-h) + 1rem);
+  padding-bottom: 2rem;
+  /* "safe center": centraliza quando cabe, mas se a tela for baixa
+     e o conteúdo não couber, ele ancora no TOPO (abaixo da nav) em
+     vez de subir escondido atrás dela. A 1ª linha é o fallback. */
+  align-items: center;
+  align-items: safe center;
+  overflow: hidden;
+  isolation: isolate;          /* cria contexto p/ os z-index locais */
+}
+
+/* Canvas de partículas ocupa todo o hero, atrás do conteúdo */
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-canvas);
+}
+
+/* Brilho radial verde por trás do texto, para dar "aura" ao hero */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: var(--z-canvas);
+  top: 50%;
+  left: 50%;
+  width: min(900px, 90vw);
+  height: min(900px, 90vw);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(182,255,0,0.10), transparent 62%);
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* "// formação full stack" — sobretítulo em monospace (pegada dev) */
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-sm);
+  /* pequeno "chip" translúcido em volta do texto */
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+}
+
+/* Título gigante. Cada linha vive dentro de uma "máscara" com
+   overflow hidden, para a animação de entrada revelar a palavra
+   subindo de baixo (efeito cortina). */
+.hero__title {
+  font-size: var(--fs-hero);
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+.hero__title .mask {
+  display: block;
+  overflow: hidden;            /* esconde a palavra antes de subir */
+  padding-block: 0.02em;       /* respiro p/ acentos não cortarem */
+}
+.hero__title .word {
+  display: block;
+}
+/* A terceira linha ("CARREIRA") ganha o verde neon + brilho */
+.hero__title .word--accent {
+  color: var(--accent);
+  text-shadow: var(--glow-md);
+}
+
+.hero__subtitle {
+  max-width: 46ch;             /* largura ideal de leitura */
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+  margin-bottom: var(--space-md);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+/* Mini-estatísticas abaixo dos botões (prova social rápida) */
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+}
+.hero__stat {
+  display: flex;
+  flex-direction: column;
+}
+.hero__stat b {
+  font-size: var(--fs-h3);
+  color: var(--text);
+}
+.hero__stat span {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* Indicador de scroll no rodapé do hero (linha que pulsa) */
+.hero__scroll {
+  position: absolute;
+  z-index: var(--z-content);
+  bottom: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.hero__scroll::after {
+  content: "";
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  /* animação de "descida" contínua da luz na linha */
+  animation: scroll-pulse 1.8s var(--ease-in-out) infinite;
+}
+
+@keyframes scroll-pulse {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  40%  { transform: scaleY(1); transform-origin: top; }
+  60%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ============================================================
+   BLOCO DE SEÇÃO GENÉRICO
+   Espaçamento vertical e cabeçalho padrão reutilizados por
+   Formações, Depoimentos, Tutores, etc.
+   ============================================================ */
+.section {
+  position: relative;
+  padding-block: clamp(4.5rem, 10vw, 9rem);
+}
+
+.section__head {
+  max-width: 640px;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.section__kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-sm);
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+}
+.section__title {
+  font-size: var(--fs-h2);
+}
+.section__lead {
+  margin-top: var(--space-sm);
+  max-width: 48ch;
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+}
+/* Utilitário: destaca um trecho em verde neon */
+.accent {
+  color: var(--accent);
+  text-shadow: var(--glow-sm);
+}
+
+/* ============================================================
+   EMPRESAS — marquee infinito de logos (texto estilizado)
+   Duas faixas em sentidos opostos. O loop é 100% CSS: a faixa
+   tem os itens duplicados e desliza -50% (emenda perfeita).
+   ============================================================ */
+.companies {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  background: var(--bg-2);
+  border-block: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  overflow: hidden;
+}
+.companies__label {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.marquee {
+  display: flex;
+  overflow: hidden;
+  /* Esfumaço as bordas para o marquee "surgir/sumir" nas pontas */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee__track {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-md);
+  padding-right: var(--space-md); /* mantém o gap na emenda */
+  animation: marquee 34s linear infinite;
+}
+.marquee--reverse .marquee__track {
+  animation-direction: reverse;
+}
+/* Pausa ao passar o mouse — deixa o usuário "ler" os nomes */
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.marquee__item {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+  letter-spacing: -0.02em;
+  color: var(--text-muted);
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  transition: color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+}
+.marquee__item::before {
+  content: "◆";
+  color: var(--accent);
+  font-size: 0.7em;
+}
+.marquee__item:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+
+/* ============================================================
+   FORMAÇÕES — grid de cards com tilt 3D + brilho que segue o mouse
+   ============================================================ */
+.courses__grid {
+  display: grid;
+  /* min(300px, 100%): em telas estreitas a coluna encolhe até
+     caber (100%), em vez de forçar 300px e estourar a largura. */
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.course {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 320px;
+  padding: var(--space-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  will-change: transform;
+  /* SEM transform aqui: o tilt controla o transform via JS.
+     Transiciono só cor de fundo, borda e sombra. */
+  transition: background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+.course:hover {
+  background: var(--surface-2);
+  border-color: var(--accent-line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), var(--glow-sm);
+}
+/* Brilho radial que segue o cursor (--mx/--my vêm do JS do tilt) */
+.course::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(182, 255, 0, 0.14), transparent 60%);
+  opacity: 0;
+  transition: opacity var(--dur-mid) var(--ease-out);
+  pointer-events: none;
+}
+.course:hover::before { opacity: 1; }
+
+/* Número grande e fantasma no canto */
+.course__code {
+  position: absolute;
+  z-index: 0;
+  top: var(--space-sm);
+  right: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.05);
+}
+/* Conteúdo acima do brilho e do número */
+.course__body,
+.course__arrow { position: relative; z-index: 1; }
+
+.course__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.course__title { font-size: var(--fs-h3); }
+.course__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.course__desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+.course__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+.course__tags li {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-strong);
+  padding: 0.28rem 0.7rem;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+}
+.course__arrow {
+  align-self: flex-end;
+  font-size: 1.5rem;
+  color: var(--accent);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.course:hover .course__arrow { transform: translateX(6px); }
+
+/* ============================================================
+   MANIFESTO — frase grande cujas palavras "acendem" no scroll
+   ============================================================ */
+.manifesto { background: var(--bg-2); }
+.manifesto__text {
+  font-size: clamp(1.8rem, 4.6vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  max-width: 16em;
+}
+/* Cada palavra começa apagada; o GSAP anima a cor para clara.
+   Sem JS/animação, o initManifesto força a cor final. */
+.manifesto__word { color: rgba(244, 244, 245, 0.14); }
+.manifesto__sign {
+  margin-top: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--accent);
+}
+
+/* ============================================================
+   NÚMEROS — contadores grandes com brilho neon
+   ============================================================ */
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-lg) var(--space-md);
+  text-align: center;
+}
+.stat__value {
+  display: block;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  text-shadow: var(--glow-md);
+  font-variant-numeric: tabular-nums; /* largura estável ao contar */
+}
+.stat__label {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   DEPOIMENTOS — grid de cards (figure/blockquote semânticos)
+   ============================================================ */
+.testimonials { background: var(--bg-2); }
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: transform var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+.testimonial:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.testimonial__text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+/* Aspas decorativas grandes antes do texto */
+.testimonial__text::before {
+  content: "\201C";
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3rem;
+  line-height: 0.1;
+  margin-bottom: 0.6rem;
+  color: var(--accent-line);
+}
+.testimonial__author {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: auto; /* empurra o autor para a base do card */
+}
+.testimonial__meta { display: flex; flex-direction: column; }
+.testimonial__meta b { font-size: 0.95rem; }
+.testimonial__meta span {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Avatar de iniciais (sem foto, mantém a pegada minimalista) */
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.avatar--lg {
+  width: 84px;
+  height: 84px;
+  font-size: 1.5rem;
+}
+
+/* ============================================================
+   TUTORES — grid com microinterações no hover
+   ============================================================ */
+.tutors__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.tutor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: var(--space-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+.tutor .avatar--lg {
+  margin-bottom: 0.7rem;
+  transition: transform var(--dur-mid) var(--ease-out),
+              box-shadow var(--dur-mid) var(--ease-out);
+}
+.tutor:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+/* Microinterações: avatar cresce/inclina e ganha brilho */
+.tutor:hover .avatar--lg {
+  transform: scale(1.06) rotate(-4deg);
+  box-shadow: var(--glow-md);
+}
+.tutor__name { font-size: var(--fs-h3); }
+.tutor__role {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+.tutor__bio {
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+/* Linha de acento que cresce no topo do card no hover */
+.tutor::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  box-shadow: var(--glow-sm);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+.tutor:hover::after { transform: scaleX(1); }
+
+/* ============================================================
+   CTA FINAL — chamada centralizada com aura neon
+   ============================================================ */
+.cta {
+  text-align: center;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(600px circle at 50% 40%,
+              rgba(182, 255, 0, 0.12), transparent 60%);
+  pointer-events: none;
+}
+.cta__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+.cta__title { font-size: var(--fs-h2); }
+.cta__lead {
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding-block: var(--space-lg) var(--space-md);
+}
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--border);
+}
+.footer__brand {
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.footer__brand p {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+.footer__cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+}
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.footer__col h3 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+.footer__col a {
+  width: fit-content;
+  position: relative;
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+/* Mesmo sublinhado neon deslizante da nav */
+.footer__col a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.footer__col a:hover { color: var(--accent); }
+.footer__col a:hover::after { transform: scaleX(1); }
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Linha de links legais no rodapé (mesmo sublinhado deslizante) */
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+.footer__legal a {
+  position: relative;
+  color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.footer__legal a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.footer__legal a:hover { color: var(--accent); }
+.footer__legal a:hover::after { transform: scaleX(1); }
+
+/* ============================================================
+   METODOLOGIA — timeline vertical (passo a passo numerado)
+   ============================================================ */
+.method__steps {
+  list-style: none;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.method__step {
+  position: relative;
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+}
+/* Número em círculo com brilho neon */
+.method__num {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-line);
+  background: var(--surface);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 1.2rem;
+  box-shadow: var(--glow-sm);
+}
+/* Linha que conecta um número ao próximo (a "trilha") */
+.method__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 32px; /* centro do círculo de 64px */
+  top: 64px;
+  bottom: calc(-1 * var(--space-md));
+  width: 1px;
+  background: linear-gradient(var(--accent-line), transparent);
+}
+.method__content { padding-top: 0.6rem; }
+.method__title {
+  font-size: var(--fs-h3);
+  margin-bottom: 0.4rem;
+}
+.method__desc {
+  max-width: 52ch;
+  font-size: 0.98rem;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   FAQ — acordeão com <details>/<summary>
+   ============================================================ */
+.faq__list {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+}
+.faq__item {
+  border-bottom: 1px solid var(--border);
+}
+.faq__item:first-child {
+  border-top: 1px solid var(--border);
+}
+/* A pergunta (summary). Removo o triângulo padrão do <details>. */
+.faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 1.4rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  font-weight: 600;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.faq__q::-webkit-details-marker { display: none; } /* Safari/Chrome */
+.faq__q:hover { color: var(--accent); }
+
+/* Ícone "+" que gira para virar "×" quando aberto */
+.faq__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 1.3rem;
+  line-height: 1;
+  transition: transform var(--dur-mid) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out);
+}
+.faq__item[open] .faq__icon {
+  transform: rotate(45deg); /* "+" vira "×" */
+  background: var(--accent-soft);
+}
+/* overflow hidden para a animação de altura (js/faq.js) recortar */
+.faq__answer { overflow: hidden; }
+.faq__answer p {
+  padding-bottom: 1.4rem;
+  max-width: 60ch;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   AJUSTES PARA CELULAR (telas estreitas)
+   O layout já é fluido (clamp + grids que encolhem). Aqui só
+   refino o que fica melhor empilhado no celular.
+   ============================================================ */
+@media (max-width: 560px) {
+  /* Botões do hero ocupam a largura toda e empilham (mais fáceis
+     de tocar com o dedo) */
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero__actions .btn {
+    justify-content: center;
+  }
+
+  /* Estatísticas do hero mais juntas */
+  .hero__stats {
+    gap: var(--space-sm) var(--space-md);
+  }
+}

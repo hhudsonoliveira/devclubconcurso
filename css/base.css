@@ -1,0 +1,245 @@
+/* ============================================================
+   base.css — Base global, utilitários, cursor, loader e botões
+   ------------------------------------------------------------
+   Estilos que valem para o site todo (não são específicos de
+   uma seção). Ficam separados de sections.css para eu achar
+   rápido "o que é global x o que é da seção X".
+   ============================================================ */
+
+/* ---------- Corpo e tipografia base ---------- */
+/* Smooth scroll NATIVO para os links âncora (#formacoes, etc).
+   Escolha consciente: resolve o "rolar suave" sem adicionar
+   biblioteca. scroll-padding-top evita que a seção fique
+   escondida atrás da nav fixa. (Sob prefers-reduced-motion, o
+   reset.css volta para 'auto'.) */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--text);
+  background: var(--bg);
+  /* Oculto a barra de rolagem horizontal caso alguma animação
+     empurre algo para fora por um instante */
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.02em; /* títulos grandes pedem tracking negativo */
+}
+
+/* ---------- Container centralizado ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Utilitários de acessibilidade ---------- */
+
+/* Foco visível e no estilo neon para navegação por teclado.
+   :focus-visible só aparece via teclado, não polui o mouse. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Texto só para leitores de tela (ex.: rótulos, "pular para conteúdo") */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Link "pular para o conteúdo": invisível até receber foco */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--space-sm);
+  z-index: var(--z-loader);
+  background: var(--accent);
+  color: #000;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  transition: top var(--dur-fast) var(--ease-out);
+}
+.skip-link:focus {
+  top: var(--space-sm);
+}
+
+/* ============================================================
+   CURSOR CUSTOMIZADO
+   Dois elementos: um anel externo que "persegue" com atraso e
+   um ponto central que gruda no mouse. Dá a sensação premium.
+   Escondido em telas de toque (não há mouse) via JS + media.
+   ============================================================ */
+.cursor,
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;      /* o cursor nunca "rouba" cliques */
+  z-index: var(--z-cursor);
+  border-radius: 50%;
+  /* translate3d ativa aceleração por GPU = mais fluido (60fps) */
+  transform: translate3d(-50%, -50%, 0);
+  will-change: transform;
+}
+
+.cursor {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--accent-line);
+  transition: width var(--dur-fast) var(--ease-out),
+              height var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  box-shadow: var(--glow-sm);
+}
+
+/* Estado "hover em algo clicável": o anel cresce e ganha fundo */
+.cursor.is-hover {
+  width: 64px;
+  height: 64px;
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+/* Em telas de toque, escondo o cursor custom (classe posta via JS) */
+.no-cursor .cursor,
+.no-cursor .cursor-dot {
+  display: none;
+}
+
+/* ============================================================
+   LOADER inicial
+   Tela cheia com logo + barra de progresso. Some (desliza para
+   cima) quando o site termina de preparar as animações.
+   ============================================================ */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+
+.loader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  width: min(320px, 70vw);
+}
+
+.loader__logo {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.loader__logo b {
+  color: var(--accent);
+  text-shadow: var(--glow-sm);
+}
+
+.loader__bar {
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.loader__fill {
+  display: block;
+  height: 100%;
+  width: 0%;                    /* animado via JS de 0 → 100 */
+  background: var(--accent);
+  box-shadow: var(--glow-sm);
+}
+
+.loader__pct {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   BOTÕES
+   .btn base + variações. .btn-magnetic recebe o efeito magnético
+   via JS (o botão se inclina na direção do cursor).
+   ============================================================ */
+.btn {
+  --btn-pad-y: 0.9rem;
+  --btn-pad-x: 1.8rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: var(--fs-body);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+
+/* Botão primário: verde neon com brilho que intensifica no hover */
+.btn--primary {
+  background: var(--accent);
+  color: #000;
+  box-shadow: var(--glow-sm);
+}
+.btn--primary:hover {
+  box-shadow: var(--glow-md);
+}
+
+/* Botão fantasma: contorno sutil que "acende" no hover */
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn--ghost:hover {
+  border-color: var(--accent-line);
+  color: var(--accent-strong);
+}
+
+/* O conteúdo interno do botão magnético se move um pouco menos
+   que o botão, criando profundidade (efeito parallax no clique) */
+.btn-magnetic > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+/* Variante grande (usada no CTA final) */
+.btn--lg {
+  --btn-pad-y: 1.2rem;
+  --btn-pad-x: 2.6rem;
+  font-size: var(--fs-lead);
+}

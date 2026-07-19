@@ -1,0 +1,83 @@
+/* ============================================================
+   reset.css — Reset moderno e enxuto
+   ------------------------------------------------------------
+   Normaliza diferenças entre navegadores para eu partir de uma
+   base previsível. É um reset minimalista (inspirado no de
+   Andy Bell/Josh Comeau) — só o essencial, nada de exageros.
+   ============================================================ */
+
+/* box-sizing previsível: padding/borda não estouram a largura */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Zera margens padrão que variam entre browsers */
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%; /* iOS não redimensiona texto sozinho */
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;              /* legibilidade base */
+  -webkit-font-smoothing: antialiased; /* texto mais nítido no macOS */
+  text-rendering: optimizeLegibility;
+}
+
+/* Mídia se comporta como bloco e nunca estoura o container */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Elementos de formulário herdam a fonte do site */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Quebra palavras longas para não estourar o layout */
+p,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
+/* Links sem sublinhado por padrão (estilizo caso a caso) */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+/* Respeita quem prefere menos movimento: desliga animações.
+   Acessibilidade — evita enjoo/desconforto (motion sickness). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

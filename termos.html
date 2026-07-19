@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Termos de Uso — DevClub</title>
+  <meta name="description" content="Termos de Uso do DevClub (documento fictício para fins de demonstração)." />
+  <meta name="theme-color" content="#070707" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/legal.css" />
+</head>
+
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
+  <!-- Cursor customizado (mesma experiência do site) -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Nav com fundo sólido (is-scrolled fixo, já que é página de leitura) -->
+  <header class="nav is-scrolled">
+    <a href="index.html#hero" class="nav__brand" aria-label="DevClub — início">dev<b>club</b></a>
+    <a href="index.html" class="btn btn--ghost btn-magnetic"><span>← Voltar ao site</span></a>
+  </header>
+
+  <main class="legal" id="conteudo">
+    <a href="index.html" class="legal__back">← Voltar ao site</a>
+
+    <p class="legal__disclaimer">
+      <span aria-hidden="true">⚠️</span>
+      <span><strong>Documento fictício.</strong> Este texto foi criado apenas para
+      demonstrar o projeto (concurso DevClub) e <strong>não possui validade jurídica</strong>.
+      Nomes, valores e políticas são ilustrativos.</span>
+    </p>
+
+    <h1>Termos de Uso</h1>
+    <p class="legal__updated">Última atualização: 19 de julho de 2026</p>
+
+    <h2>1. Aceitação dos termos</h2>
+    <p>
+      Ao acessar e utilizar a plataforma DevClub ("Plataforma"), você concorda com estes
+      Termos de Uso. Caso não concorde com qualquer condição aqui prevista, recomendamos
+      que não utilize nossos serviços.
+    </p>
+
+    <h2>2. Descrição do serviço</h2>
+    <p>
+      O DevClub oferece cursos e formações on-line na área de programação, incluindo
+      conteúdo gravado, encontros ao vivo, materiais de apoio e acesso a uma comunidade
+      de alunos. O escopo de cada formação está descrito na respectiva página de venda.
+    </p>
+
+    <h2>3. Cadastro e conta</h2>
+    <ul>
+      <li>Você é responsável pela veracidade das informações fornecidas no cadastro.</li>
+      <li>As credenciais de acesso são pessoais e intransferíveis.</li>
+      <li>É vedado o compartilhamento da conta ou do conteúdo com terceiros.</li>
+    </ul>
+
+    <h2>4. Uso permitido</h2>
+    <p>
+      O conteúdo é licenciado para uso pessoal e educacional. Você não pode reproduzir,
+      revender, distribuir ou disponibilizar publicamente o material sem autorização
+      expressa do DevClub.
+    </p>
+
+    <h2>5. Propriedade intelectual</h2>
+    <p>
+      Todo o conteúdo da Plataforma — aulas, textos, marcas, logotipos e materiais —
+      pertence ao DevClub ou a seus licenciadores e é protegido pela legislação de
+      direitos autorais.
+    </p>
+
+    <h2>6. Pagamentos e garantia</h2>
+    <ul>
+      <li>Os preços e formas de pagamento são exibidos no momento da compra.</li>
+      <li>Você tem <strong>7 (sete) dias</strong> de garantia incondicional a partir da
+        compra, com direito a reembolso integral, conforme o Código de Defesa do
+        Consumidor.</li>
+    </ul>
+
+    <h2>7. Cancelamento</h2>
+    <p>
+      Você pode solicitar o cancelamento a qualquer momento pelos nossos canais de
+      atendimento. Após o período de garantia, o acesso permanece ativo conforme as
+      condições da formação adquirida.
+    </p>
+
+    <h2>8. Limitação de responsabilidade</h2>
+    <p>
+      O DevClub se compromete a oferecer conteúdo de qualidade, mas não garante resultados
+      específicos de empregabilidade ou renda, uma vez que estes dependem do empenho
+      individual de cada aluno.
+    </p>
+
+    <h2>9. Alterações destes termos</h2>
+    <p>
+      Podemos atualizar estes Termos periodicamente. Mudanças relevantes serão comunicadas
+      pelos canais oficiais. O uso continuado após alterações representa concordância com a
+      versão vigente.
+    </p>
+
+    <h2>10. Contato</h2>
+    <p>
+      Dúvidas sobre estes Termos podem ser enviadas para
+      <a href="mailto:contato@exemplo-devclub.com.br">contato@exemplo-devclub.com.br</a>
+      (endereço fictício). Veja também nossa
+      <a href="privacidade.html">Política de Privacidade</a>.
+    </p>
+  </main>
+
+  <!-- Scripts mínimos: só o cursor customizado (sem GSAP aqui) -->
+  <script src="js/cursor.js"></script>
+  <script>
+    // Inicialização enxuta para as páginas legais.
+    window.DC = window.DC || {};
+    window.DC.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.addEventListener("DOMContentLoaded", function () {
+      window.DC.initCursor();
+      window.DC.initMagnetic();
+    });
+  </script>
+</body>
+</html>

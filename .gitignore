@@ -1,0 +1,13 @@
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+
+# Logs e dependências (não usadas aqui, mas por segurança)
+node_modules/
+*.log
