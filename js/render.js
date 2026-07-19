@@ -132,13 +132,48 @@ function renderFaq(faq) {
    <span>, para o efeito de "acender" palavra a palavra no scroll.
    ------------------------------------------------------------ */
 function renderManifesto(manifesto) {
-  const el = document.getElementById("manifesto-text");
-  if (!el || !manifesto) return;
+  if (!manifesto) return;
 
-  el.innerHTML = manifesto.texto
-    .split(" ")
-    .map((palavra) => `<span class="manifesto__word">${palavra}</span>`)
-    .join(" ");
+  /* 1) A frase de impacto, palavra a palavra (para o efeito acender) */
+  const el = document.getElementById("manifesto-text");
+  if (el) {
+    el.innerHTML = manifesto.texto
+      .split(" ")
+      .map((palavra) => `<span class="manifesto__word">${palavra}</span>`)
+      .join(" ");
+  }
+
+  /* 2) Parágrafos de história */
+  const intro = document.getElementById("manifesto-intro");
+  if (intro && manifesto.intro) {
+    intro.innerHTML = manifesto.intro
+      .map((p) => `<p data-reveal>${p}</p>`)
+      .join("");
+  }
+
+  /* 3) Pilares/valores com ícone SVG.
+     Guardo os ícones num mapa aqui (markup fica fora dos dados);
+     'stroke: currentColor' faz o ícone herdar a cor do CSS. */
+  const ICONS = {
+    code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 3 12l5 6"/><path d="M16 6l5 6-5 6"/></svg>',
+    community: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M15.3 5.6a3 3 0 0 1 0 5.8"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M17 20a5.5 5.5 0 0 0-3-4.9"/></svg>',
+    mentor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.8.7 1.3 1.5 1.3 2.4h5c0-.9.5-1.7 1.3-2.4A6 6 0 0 0 12 3z"/></svg>',
+    target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>',
+  };
+
+  const pillars = document.getElementById("pillars");
+  if (pillars && manifesto.pilares) {
+    pillars.innerHTML = manifesto.pilares
+      .map(
+        (p) => `
+        <li class="pillar is-interactive" data-reveal>
+          <span class="pillar__icon" aria-hidden="true">${ICONS[p.icon] || ""}</span>
+          <h3 class="pillar__title">${p.titulo}</h3>
+          <p class="pillar__desc">${p.desc}</p>
+        </li>`
+      )
+      .join("");
+  }
 }
 
 /* ------------------------------------------------------------

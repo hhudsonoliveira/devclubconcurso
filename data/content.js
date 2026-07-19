@@ -105,6 +105,35 @@ window.DC.content = {
     kicker: "Quem somos",
     texto:
       "A gente não vende curso. A gente forma gente que muda de vida através do código.",
+    sign: "— o time DevClub",
+    /* Parágrafos de história (renderizados um a um) */
+    intro: [
+      "O DevClub nasceu em 2018 de uma inquietação simples: por que aprender a programar precisa ser tão confuso e solitário? Cansados de tutoriais soltos que não levavam a lugar nenhum, criamos um caminho claro — do primeiro “Olá, mundo” até a primeira vaga.",
+      "Hoje somos uma comunidade de mais de 38 mil alunos, com tutores que vivem o mercado e uma obsessão só: te ver empregado. Não importa de onde você vem — importa aonde você quer chegar.",
+    ],
+    /* Pilares / valores. 'icon' referencia um ícone SVG do render.js */
+    pilares: [
+      {
+        icon: "code",
+        titulo: "Mão na massa desde o dia 1",
+        desc: "Você aprende construindo projetos reais — não decorando teoria que some na semana seguinte.",
+      },
+      {
+        icon: "community",
+        titulo: "Comunidade que segura sua mão",
+        desc: "Suporte diário no Discord e uma galera que não te deixa desistir quando o bug aperta.",
+      },
+      {
+        icon: "mentor",
+        titulo: "Mentoria de quem faz",
+        desc: "Tutores sênior que trabalham (ou trabalharam) nas empresas onde você quer entrar.",
+      },
+      {
+        icon: "target",
+        titulo: "Foco total em te empregar",
+        desc: "Portfólio, currículo e simulações de entrevista até o dia do “sim, você foi contratado”.",
+      },
+    ],
   },
 
   /* ---------- Depoimentos ---------- */

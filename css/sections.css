@@ -484,6 +484,68 @@
   color: var(--accent);
 }
 
+/* Parágrafos de história */
+.manifesto__intro {
+  max-width: 62ch;
+  margin-top: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.manifesto__intro p {
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* Grid de pilares/valores */
+.pillars {
+  list-style: none;
+  margin-top: var(--space-lg);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.pillar {
+  padding: var(--space-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: transform var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+.pillar:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+/* Selo do ícone (herda a cor do acento; o SVG usa currentColor) */
+.pillar__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+}
+.pillar__icon svg {
+  width: 26px;
+  height: 26px;
+}
+.pillar__title {
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+.pillar__desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
 /* ============================================================
    NÚMEROS — contadores grandes com brilho neon
    ============================================================ */
